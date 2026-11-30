@@ -100,3 +100,18 @@ Use the repository installation link and follow the Installation section. Review
 Not necessarily. The app catalog documents validation status separately for each app; experimental packaging is not equivalent to runtime validation.
 
 <!-- github-seo:end -->
+
+<!-- github-sponsors:begin -->
+
+## Support open-source development
+
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ChristophKomenda)
+
+If you find this project useful, consider supporting its continued development, testing, documentation and maintenance.
+
+[Become a GitHub Sponsor](https://github.com/sponsors/ChristophKomenda)
+
+Sponsorship is voluntary and helps support sustainable,
+local-first open-source development.
+
+<!-- github-sponsors:end -->
