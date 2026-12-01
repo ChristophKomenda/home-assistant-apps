@@ -1,11 +1,11 @@
 {
   "bitcoin-node-monitor": {
-    "commit": "26f27c0ec8235762f2911ff163c8cc88706db157",
+    "commit": "b6e9483c7b79a56f21c24b70686457777c385b5d",
     "directory": "bitcoin-node-monitor",
     "repository": "ChristophKomenda/bitcoin-node-monitor",
-    "sha256": "d8be6028aa21cbb3ed27f85b1a2a65aef4e2203e26a0213062633c6c585895c2",
-    "tag": "v0.1.0-alpha.2",
-    "version": "0.1.0-alpha.2"
+    "sha256": "099dcde8f87ca153701aaf8fbdf6a9bc7c719a16e0fce62dbf4c49db3b6a77f1",
+    "tag": "v0.1.0-alpha.3",
+    "version": "0.1.0-alpha.3"
   },
   "infrastructure-ha-monitor": {
     "commit": "5184c307a881dbf169862b8befba89a63f9b9b90",
