@@ -1,0 +1,40 @@
+name: Hardware compatibility report
+description: Share a successful or unsuccessful installation
+title: "[Compatibility]: "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App and version
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware model and CPU architecture
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Home Assistant version and installation type
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Runtime result
+      options:
+        - Fully working
+        - Partially working
+        - Installation failed
+        - Runtime failed
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Configuration summary and sanitized observations
+      description: Do not include secrets or private information.
+    validations:
+      required: true

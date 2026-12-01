@@ -1,10 +1,13 @@
 <div align="center">
 
-<img src="assets/community-logo.svg" width="440" alt="Community Apps — Local-first home automation">
+<img src="assets/community-logo.svg" width="420" alt="Community Apps — Local-first home automation">
 
-# Home Assistant Community Apps and Add-ons — Local-first Monitoring
+# Home Assistant Community Apps
 
-**Local-first hardware monitoring and automation. One repository, multiple apps.**
+**Connect. Monitor. Automate.**
+
+Local-first Home Assistant apps for hardware monitoring,
+network diagnostics and reliable self-hosted infrastructure.
 
 [![Validation](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml)
 [![Build checks](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml)
@@ -12,60 +15,176 @@
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FChristophKomenda%2Fhome-assistant-apps)
 
-[Apps](#available-apps) · [Installation](#installation) · [Updates](#updates-and-validation) · [Support](#support)
+[Apps](#available-apps) ·
+[Quick start](#quick-start) ·
+[Compatibility](#compatibility-and-readiness) ·
+[Support](#support) ·
+[Deutsch](docs/de.md)
 
 </div>
 
+## Monitor what matters
+
+Bring local hardware, network connectivity and infrastructure
+diagnostics into your existing Home Assistant environment.
+
+- **Local-first:** Designed around local services and hardware.
+- **Centralized:** Discover multiple apps through one repository.
+- **Transparent:** Traceable upstream releases and validation.
+- **Open source:** Inspect, contribute to and improve the software.
+- **Community-driven:** Help validate new hardware and configurations.
+
 ## Available apps
 
-| App | What it does | Validation |
+<!-- app-catalog:begin -->
+
+| App | Version | Architecture |
 | --- | --- | --- |
-| <img src="assets/infrastructure-ha-monitor.svg" width="40" alt=""> **[Infrastructure HA Monitor](infrastructure-ha-monitor)** | Cross-host MQTT incident correlation | Experimental; HAOS runtime validation pending |
-| <img src="assets/powerline2mqtt.svg" width="40" alt=""> **[Powerline2MQTT](powerline2mqtt)** | Local HomePlug monitoring via MQTT | ARM64 Docker tested; HAOS experimental |
-| <img src="assets/pironman-ir-receiver.svg" width="40" alt=""> **[Pironman IR Receiver](pironman-ir-receiver)** | Local infrared reception on Pironman 5 Max | Independently tested in original HAOS repository; central distribution not runtime tested |
-| <img src="assets/bitcoin-node-monitor.svg" width="40" alt=""> **[Bitcoin Node Monitor](bitcoin-node-monitor)** | Local Bitcoin Core monitoring via MQTT | Experimental; live RPC and HAOS validation pending |
+| <img src="assets/powerline2mqtt.svg" width="36" alt=""> **[Powerline2MQTT](powerline2mqtt)** | `0.1.0-rc.3` | aarch64, amd64 |
+| <img src="assets/infrastructure-ha-monitor.svg" width="36" alt=""> **[Infrastructure HA Monitor](infrastructure-ha-monitor)** | `0.1.0-alpha.2` | aarch64, amd64 |
+| <img src="assets/pironman-ir-receiver.svg" width="36" alt=""> **[Pironman IR Receiver](pironman-ir-receiver)** | `0.2.2` | aarch64 |
+| <img src="assets/bitcoin-node-monitor.svg" width="36" alt=""> **[Bitcoin Node Monitor](bitcoin-node-monitor)** | `0.1.0-alpha.2` | aarch64, amd64 |
 
-### Infrastructure HA Monitor
+- **[Powerline2MQTT](powerline2mqtt):** Monitor HomePlug networks and physical link quality.
+- **[Infrastructure HA Monitor](infrastructure-ha-monitor):** Correlate infrastructure incidents across Linux hosts.
+- **[Pironman IR Receiver](pironman-ir-receiver):** Receive infrared signals locally on Pironman 5 Max.
+- **[Bitcoin Node Monitor](bitcoin-node-monitor):** Monitor an existing Bitcoin Core node via MQTT.
 
-Experimental cross-host MQTT correlation engine. Requires two external Linux monitoring agents; persistent incident history. HAOS runtime validation pending. [Setup](infrastructure-ha-monitor/DOCS.md) · [Source project](https://github.com/ChristophKomenda/infrastructure-ha-monitor)
+<!-- app-catalog:end -->
+
+## Choose the right app
 
 ### Powerline2MQTT
 
-Monitor compatible Powerline adapters without cloud services or adapter IP addresses. Automatically discover Home Assistant devices, physical link rates, connectivity and bridge diagnostics. RC.2 was tested with three adapters and 31 available entities on one ARM64 installation. G.hn is not supported.
+Understand your HomePlug AV/AV2 network without relying on
+adapter IP addresses or vendor cloud services.
 
-[Setup and options](powerline2mqtt/DOCS.md) · [Source project](https://github.com/ChristophKomenda/powerline2mqtt) · [Changelog](powerline2mqtt/CHANGELOG.md)
+- Physical link rates and adapter discovery
+- Connectivity and bridge diagnostics
+- Automatic Home Assistant MQTT discovery
+- Compatible Ethernet interfaces required
+- G.hn is not supported
+
+[Installation and configuration](powerline2mqtt/DOCS.md) ·
+[Source project](https://github.com/ChristophKomenda/powerline2mqtt) ·
+[Changelog](powerline2mqtt/CHANGELOG.md)
+
+### Infrastructure HA Monitor
+
+Understand infrastructure incidents across multiple Linux hosts.
+
+- Cross-host MQTT incident correlation
+- Persistent incident history
+- Requires two external Linux monitoring agents
+- Experimental Home Assistant OS distribution
+
+[Installation and configuration](infrastructure-ha-monitor/DOCS.md) ·
+[Source project](https://github.com/ChristophKomenda/infrastructure-ha-monitor)
 
 ### Pironman IR Receiver
 
-Use the Pironman 5 Max infrared receiver locally with HAIR and the existing Pironman 5 HACS integration. The host must expose the appropriate LIRC device. The HACS-linked mode is optional and has been independently tested upstream. Receive-only.
+Use the Pironman 5 Max infrared receiver with Home Assistant.
 
-[Setup and requirements](pironman-ir-receiver/README.md) · [Source project](https://github.com/ChristophKomenda/home-assistant-addon) · [HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
+- Local infrared reception
+- HAIR event support
+- Optional Pironman HACS integration
+- Receive-only operation
+- Requires a compatible LIRC device
+
+[Installation and requirements](pironman-ir-receiver/README.md) ·
+[Source project](https://github.com/ChristophKomenda/home-assistant-addon) ·
+[Related HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
 
 ### Bitcoin Node Monitor
 
-Monitor an existing Bitcoin Core node through restricted RPC
-and automatic MQTT discovery.
+Monitor the health of an existing Bitcoin Core node.
 
-- 19 monitoring entities
 - Blockchain synchronization and peer statistics
 - Network traffic and node uptime
-- TLS support and certificate verification
-- No Docker socket or privileged container required
+- Automatic MQTT discovery
+- Restricted RPC access and TLS support
+- No privileged container or Docker socket required
 
-Requires a securely reachable Bitcoin Core RPC endpoint,
-server-side method restrictions and an MQTT broker.
-Never expose Bitcoin RPC directly to the internet.
+[Installation and security](bitcoin-node-monitor/DOCS.md) ·
+[Source project](https://github.com/ChristophKomenda/bitcoin-node-monitor) ·
+[Changelog](bitcoin-node-monitor/CHANGELOG.md)
 
-[Setup and security](bitcoin-node-monitor/DOCS.md) · [Source project](https://github.com/ChristophKomenda/bitcoin-node-monitor) · [Changelog](bitcoin-node-monitor/CHANGELOG.md)
+## Quick start
 
-## Installation
+### 1. Add the repository
 
-1. Use the installation button above, or add `https://github.com/ChristophKomenda/home-assistant-apps` to the Home Assistant OS app store repositories.
-2. Select an app and read its requirements before installing.
-3. Configure it, start it and inspect its logs. Powerline2MQTT requires a reachable MQTT broker and the correct physical Ethernet interface. IR requires compatible hardware and host configuration.
+[Open Home Assistant and add this repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FChristophKomenda%2Fhome-assistant-apps)
+
+Alternatively, add the following repository URL manually
+in the Home Assistant OS app store:
+
+```text
+https://github.com/ChristophKomenda/home-assistant-apps
+```
+
+### 2. Choose an app
+
+Review the compatibility requirements and validation status
+before installing.
+
+### 3. Configure and start
+
+Open the app documentation, configure required connections
+and credentials, then start the app.
+
+### 4. Verify the result
+
+Review the app logs and check that the expected MQTT devices
+or Home Assistant events appear.
+
+If something does not work, follow the
+[troubleshooting guide](docs/troubleshooting.md).
+
+## Compatibility and readiness
+
+| App | Prerequisites | Validation evidence |
+| --- | --- | --- |
+| Powerline2MQTT | MQTT, compatible HomePlug hardware, physical Ethernet interface | RC.2 tested on ARM64 Docker; HAOS experimental |
+| Infrastructure HA Monitor | MQTT and two Linux agents | HAOS runtime validation pending |
+| Pironman IR Receiver | Pironman 5 Max, LIRC, supported HA version | Independently tested upstream; central packaging not runtime validated |
+| Bitcoin Node Monitor | MQTT and securely reachable restricted Bitcoin RPC | Live RPC and HAOS validation pending |
 
 > [!IMPORTANT]
-> This is an independent community repository, not an official Home Assistant or SunFounder app store. All packages still require installation/runtime validation from this central repository. Existing installations in another repository have different Supervisor IDs. Back up configuration, stop the old app before starting its replacement, and do not run duplicate MQTT collectors with the same node ID.
+> This is an independent community repository, not an official
+> Home Assistant or SunFounder app store. Build validation does
+> not imply successful installation or hardware runtime testing.
+
+The app store requires a Supervisor-based environment,
+such as Home Assistant OS. Home Assistant Container
+users should follow the individual upstream projects for
+supported standalone installation methods.
+
+Never expose Bitcoin RPC directly to the internet.
+Review device access and network permissions before installing.
+
+## Migration from another repository
+
+Apps installed from another repository have different Supervisor IDs.
+
+1. Back up the current configuration.
+2. Review migration requirements in the source documentation.
+3. Stop the old app before starting its replacement.
+4. Configure the new app.
+5. Verify functionality before removing the old installation.
+
+Avoid running duplicate MQTT collectors with the same node ID.
+
+## Help improve this project
+
+Testing on different hardware and installations is valuable.
+
+- [Report a compatibility result](https://github.com/ChristophKomenda/home-assistant-apps/issues/new?template=compatibility.yml)
+- [Report a distribution issue](https://github.com/ChristophKomenda/home-assistant-apps/issues/new?template=distribution.yml)
+- [Request an improvement](https://github.com/ChristophKomenda/home-assistant-apps/issues/new?template=feature.yml)
+- [Contributing guidelines](CONTRIBUTING.md)
+
+Please do not include passwords, tokens or private network
+information in public reports.
 
 ## Updates and validation
 
