@@ -24,11 +24,11 @@
     "version": "0.2.2"
   },
   "powerline2mqtt": {
-    "commit": "6f1a2fb3ff06fa9b9fb180737a49d9941a3fa4fa",
+    "commit": "7ba94d9ed61efd6699a60744601a3290817bd96c",
     "directory": "haos",
     "repository": "ChristophKomenda/powerline2mqtt",
-    "sha256": "2a0cb16af6a5235463e43dfa51af47d53ba3a056601083162cc86d22649ff4f4",
-    "tag": "v0.1.0-rc.5",
-    "version": "0.1.0-rc.5"
+    "sha256": "9a9fea4beab74ef311e2999a76cd2dd70b6f058d1e368e96c524b1f4fe270eba",
+    "tag": "v0.3.0-beta.3",
+    "version": "0.3.0-beta.3"
   }
 }

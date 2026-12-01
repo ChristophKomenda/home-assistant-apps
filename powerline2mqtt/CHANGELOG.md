@@ -1,3 +1,62 @@
+## 0.3.0-beta.3
+
+### Added
+
+- Optional automatic FRITZ!Box reference adapter failover.
+- Deterministic alternative reference selection.
+- Automatic preferred-reference recovery.
+- Structured and sanitized aggregator error codes.
+- Registered active and inactive adapter inventory.
+- Persistent SQLite topology transition history.
+- Local read-only topology history endpoint.
+- Reference-aware link degradation comparisons.
+- Collector failure and recovery diagnostics.
+- Rolling topology instability indicators.
+- Native HAOS reference failover configuration.
+
+### Compatibility
+
+- Automatic reference failover remains disabled by default.
+- Existing MAC-based MQTT device identifiers are retained.
+- Docker and HAOS collector source parity is maintained.
+- No automatic network configuration or pairing changes.
+
+### Validation
+
+- Resilience pull requests #15 through #20 passed CI.
+- Additional HAOS configuration regression tests.
+- Isolated read-only FRITZ!Box hardware test executed.
+- Exact release commit validation required before publication.
+
+### Limitations
+
+- Experimental prerelease.
+- Topology instability is not proof of an Ethernet loop.
+- TX/RX direction verification remains pending.
+- Recovery counters are session-scoped.
+- Inventory requires a successful collection.
+- Full HAOS and AMD64 runtime validation remains pending.
+- Long-term stability and physical reference recovery
+  require additional validation.
+
+## 0.3.0-beta.2
+
+### Fixed
+
+- Reconcile retained MQTT discovery across backend changes.
+- Remove obsolete and unsupported sensor configurations.
+- Preserve identifiers for supported entities.
+- Distinguish hardware model from chipset information.
+- Restore discovery when capabilities become available.
+- Retry unsuccessful discovery removals.
+- Maintain Docker and HAOS implementation parity.
+
+### Validation
+
+- 58 unit and regression tests passed for PR #12.
+- All 14 PR CI checks passed.
+- Production validation of discovery cleanup pending.
+
 ## 0.1.0-rc.3
 
 - Add native HAOS app icon and logo.

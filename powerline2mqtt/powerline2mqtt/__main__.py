@@ -3,15 +3,15 @@ import logging
 import os
 import re
 import signal
-import subprocess
 import threading
 import time
 from pathlib import Path
 import paho.mqtt.client as mqtt
-from .parser import parse_topology
-from .fritzbox import FritzBoxClient
+from .observability import Observability
+from .backends import create_backend
+from .hardware import describe, load_vendors
 from .runtime import DiscoveryCache, Presence, load_known, PollSchedule, PollHealth
-from .discovery import adapter_configs, bridge_configs
+from .discovery import reconcile_adapter, bridge_configs
 from datetime import datetime, timezone
 from . import __version__
 
@@ -68,31 +68,23 @@ def pub(topic, value, retain=True):
 def discover(row):
     mac = row['mac']
     key = mac.replace(':','').lower()
-    ident = f'powerline2mqtt_{node}_{key}'
     root = f'{base}/{key}'
-    for topic, cfg in adapter_configs(row, node, prefix, interval):
-        cache.publish(topic, cfg, pub)
+    reconcile_adapter(row, node, prefix, interval, cache, pub)
     pub(f'{root}/state', json.dumps(row), retain=False)
     pub(f'{root}/availability', 'online')
 
 def main():
     backend = os.getenv("POWERLINE_BACKEND", "homeplug").lower()
 
-    if backend not in ("homeplug", "fritzbox"):
-        raise ValueError("Unsupported POWERLINE_BACKEND")
-
-    fritzbox = None
-    reference = None
-
-    if backend == "fritzbox":
-        reference = os.environ["FRITZBOX_REFERENCE_MAC"]
-        fritzbox = FritzBoxClient(
-            os.environ["FRITZBOX_URL"],
-            os.environ["FRITZBOX_USERNAME"],
-            os.environ["FRITZBOX_PASSWORD"],
-        )
+    collector = create_backend(backend, os.environ)
+    vendors = load_vendors(os.getenv('POWERLINE_VENDOR_MAP') or None)
+    hardware_diagnostics = os.getenv('POWERLINE_HARDWARE_DIAGNOSTICS', 'false').lower() == 'true'
 
     log.info("Powerline backend: %s", backend)
+    port = int(os.getenv('OBSERVABILITY_PORT', '0'))
+    database = os.getenv('OBSERVABILITY_DB') or None
+    observation = Observability(node, backend, port, database,
+        int(os.getenv('OBSERVABILITY_RETENTION_DAYS', '7')), interval * 3) if port or database else None
 
     known = set()
     health = PollHealth()
@@ -114,7 +106,7 @@ def main():
         for topic, cfg in bridge_configs(node, prefix, interval):
             cache.publish(topic, cfg, pub)
         state = dict(count=last_count, last_success=last_success,
-                     interface=iface if fritzbox is None else "fritzbox", version=__version__, poll_interval=interval,
+                     interface=collector.interface, version=__version__, poll_interval=interval,
                      retry_interval=schedule.retry, **health.metrics())
         pub(f'{base}/bridge/state', json.dumps(state), retain=False)
 
@@ -131,11 +123,9 @@ def main():
             if stop.is_set():
                 break
             try:
-                if fritzbox is not None:
-                    rows = fritzbox.poll(reference)
-                else:
-                    result = subprocess.run(['plcstat','-i',iface,'-t'], capture_output=True, text=True, timeout=20, check=True)
-                    rows = parse_topology(result.stdout)
+                rows = collector.poll()
+                if hardware_diagnostics:
+                    rows = {mac: dict(row, hardware=describe(row, backend, vendors)) for mac, row in rows.items()}
             except Exception as exc:
                 health.record(False)
                 schedule.completed(time.monotonic(), False)
@@ -152,6 +142,15 @@ def main():
                     refresh.set()
                     log.warning('MQTT update failed: %s', mqtt_exc)
                 continue
+            if observation:
+                try:
+                    observation.observe(
+                        rows,
+                        getattr(getattr(collector, 'client', None),
+                                'last_inventory', None),
+                    )
+                except Exception:
+                    log.exception('Optional observability update failed')
             health.record(True)
             last_count = len(rows)
             last_success = datetime.now(timezone.utc).isoformat()
@@ -192,5 +191,7 @@ def main():
             except Exception: pass
         client.disconnect()
         client.loop_stop()
+        if observation:
+            observation.close()
 
 if __name__ == '__main__': main()

@@ -40,7 +40,7 @@ diagnostics into your existing Home Assistant environment.
 
 | App | Version | Architecture |
 | --- | --- | --- |
-| <img src="assets/powerline2mqtt.svg" width="36" alt=""> **[Powerline2MQTT](powerline2mqtt)** | `0.1.0-rc.5` | aarch64, amd64 |
+| <img src="assets/powerline2mqtt.svg" width="36" alt=""> **[Powerline2MQTT](powerline2mqtt)** | `0.3.0-beta.3` | aarch64, amd64 |
 | <img src="assets/infrastructure-ha-monitor.svg" width="36" alt=""> **[Infrastructure HA Monitor](infrastructure-ha-monitor)** | `0.1.0-alpha.2` | aarch64, amd64 |
 | <img src="assets/pironman-ir-receiver.svg" width="36" alt=""> **[Pironman IR Receiver](pironman-ir-receiver)** | `0.2.2` | aarch64 |
 | <img src="assets/bitcoin-node-monitor.svg" width="36" alt=""> **[Bitcoin Node Monitor](bitcoin-node-monitor)** | `0.1.0-alpha.3` | aarch64, amd64 |
