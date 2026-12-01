@@ -1,0 +1,33 @@
+name: Distribution issue
+description: Report an installation, packaging or repository problem
+title: "[Distribution]: "
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Powerline2MQTT
+        - Infrastructure HA Monitor
+        - Pironman IR Receiver
+        - Bitcoin Node Monitor
+        - Repository
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: App version, HA version and CPU architecture
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs
+      description: Remove passwords, tokens and sensitive information.
