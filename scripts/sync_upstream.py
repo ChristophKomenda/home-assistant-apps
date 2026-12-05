@@ -51,6 +51,54 @@ def select(releases, prefix, current, allow_pre):
 def run(*args, cwd=None):
     return subprocess.check_output(args, cwd=cwd)
 
+def parse_release_pages(raw):
+    """Parse concatenated JSON arrays from gh api --paginate."""
+    decoder = json.JSONDecoder()
+    source = raw.decode("utf-8")
+    releases = []
+    position = 0
+
+    while position < len(source):
+        while (
+            position < len(source)
+            and source[position].isspace()
+        ):
+            position += 1
+
+        if position == len(source):
+            break
+
+        page, position = decoder.raw_decode(
+            source, position
+        )
+
+        if not isinstance(page, list):
+            raise ValueError(
+                "Expected a release page array"
+            )
+
+        if not all(
+            isinstance(item, dict)
+            for item in page
+        ):
+            raise ValueError(
+                "Invalid release page entry"
+            )
+
+        releases.extend(page)
+
+    return releases
+
+
+def fetch_releases(repo):
+    raw = run(
+        "gh", "api", "--paginate",
+        f"repos/{repo}/releases?per_page=100",
+    )
+
+    return parse_release_pages(raw)
+
+
 def digest(folder):
     h = hashlib.sha256()
     for p in sorted(folder.rglob('*')):
@@ -132,8 +180,11 @@ def main():
         base = Path(td)
         staged = []
         for slug, (repo, directory, prefix, allow_pre) in APPS.items():
-            pages = json.loads(run('gh','api','--paginate','--slurp',f'repos/{repo}/releases?per_page=100'))
-            candidate = select([r for page in pages for r in page], prefix, lock[slug]['version'], allow_pre)
+            releases = fetch_releases(repo)
+            candidate = select(
+                releases, prefix,
+                lock[slug]['version'], allow_pre
+            )
             if not candidate:
                 print(f'{slug}: no newer eligible release')
                 continue

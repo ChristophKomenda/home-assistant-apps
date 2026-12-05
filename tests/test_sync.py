@@ -38,3 +38,83 @@ class SelectionTests(unittest.TestCase):
         self.assertIsNone(
             select(r, 'v', '0.1.0', True)
         )
+
+
+class PaginationTests(unittest.TestCase):
+    def test_single_page(self):
+        from sync_upstream import parse_release_pages
+
+        self.assertEqual(
+            parse_release_pages(
+                b'[{"tag_name":"v1.0.0"}]'
+            ),
+            [{"tag_name": "v1.0.0"}],
+        )
+
+    def test_multiple_pages(self):
+        from sync_upstream import parse_release_pages
+
+        self.assertEqual(
+            parse_release_pages(
+                b'[{"tag_name":"v1.0.0"}]'
+                b'[{"tag_name":"v1.1.0"}]'
+            ),
+            [
+                {"tag_name": "v1.0.0"},
+                {"tag_name": "v1.1.0"},
+            ],
+        )
+
+    def test_empty_page(self):
+        from sync_upstream import parse_release_pages
+
+        self.assertEqual(
+            parse_release_pages(b"[]"),
+            [],
+        )
+
+    def test_whitespace_between_pages(self):
+        from sync_upstream import parse_release_pages
+
+        self.assertEqual(
+            parse_release_pages(
+                b" [] " + bytes([10]) + b" [] "
+            ),
+            [],
+        )
+
+    def test_invalid_page(self):
+        from sync_upstream import parse_release_pages
+
+        with self.assertRaises(ValueError):
+            parse_release_pages(b'{"message":"error"}')
+
+    def test_invalid_entries(self):
+        from sync_upstream import parse_release_pages
+
+        with self.assertRaises(ValueError):
+            parse_release_pages(b'[1,2,3]')
+
+    def test_truncated_page(self):
+        from sync_upstream import parse_release_pages
+
+        with self.assertRaises(ValueError):
+            parse_release_pages(b'[{"tag_name":')
+
+    def test_fetch_without_slurp(self):
+        from unittest.mock import patch
+        from sync_upstream import fetch_releases
+
+        with patch(
+            "sync_upstream.run",
+            return_value=b'[{"tag_name":"v1.0.0"}]',
+        ) as run:
+            self.assertEqual(
+                fetch_releases("owner/repo"),
+                [{"tag_name": "v1.0.0"}],
+            )
+
+            run.assert_called_once_with(
+                "gh", "api", "--paginate",
+                "repos/owner/repo/releases?per_page=100",
+            )
