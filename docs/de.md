@@ -18,6 +18,35 @@ Aktuelle Versionen, Architekturen und Teststände findest du
 im [App-Katalog](../README.md#available-apps) und in der
 [Kompatibilitätsübersicht](../README.md#compatibility-and-readiness).
 
+## Weitere Integrationen und Werkzeuge
+
+Dieses Repository dient auch als Einstiegspunkt in
+das erweiterte Home-Assistant-Ökosystem.
+
+| Projekt | Einsatzbereich |
+| --- | --- |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | Zentrale Infrastrukturübersicht |
+| [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | Raspberry-Pi-Hardwareüberwachung |
+| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | Windows-Endpunktüberwachung |
+| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | Netzwerkdiagnostik und Companion |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | Linux-Agenten und Ereigniskorrelation |
+| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | Local Node Intelligence |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | Remote Node Intelligence |
+| [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | Python SDK und API-Konformitätsprüfung |
+| [Linux Dual WAN Failover](https://github.com/fidpa/linux-dual-wan-failover) | Unabhängiges Upstream-Projekt zur WAN-Ausfallsicherheit |
+
+### Die richtige Installationsmethode
+
+- **HAOS-Apps:** Direkt aus diesem App-Repository.
+- **Native Integrationen:** Entsprechend der Anleitung
+  des jeweiligen Projekts über HACS oder manuell.
+- **Host-Agenten:** Auf dem zu überwachenden Betriebssystem.
+- **Entwicklerwerkzeuge:** Über die jeweilige Python-
+  und Entwicklerdokumentation.
+
+Nicht alle verlinkten Projekte sind als HAOS-App verfügbar.
+Ihre Versionierung und Validierung erfolgen unabhängig.
+
 ## Installation
 
 1. [Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FChristophKomenda%2Fhome-assistant-apps).

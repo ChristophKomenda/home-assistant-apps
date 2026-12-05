@@ -1,11 +1,11 @@
 {
   "bitcoin-node-monitor": {
-    "commit": "b6e9483c7b79a56f21c24b70686457777c385b5d",
+    "commit": "997968cdce674c11ee78763064fe91d23a8a6d0f",
     "directory": "bitcoin-node-monitor",
     "repository": "ChristophKomenda/bitcoin-node-monitor",
-    "sha256": "099dcde8f87ca153701aaf8fbdf6a9bc7c719a16e0fce62dbf4c49db3b6a77f1",
-    "tag": "v0.1.0-alpha.3",
-    "version": "0.1.0-alpha.3"
+    "sha256": "c272713b577b958a70c71828d788e08a3477cb357b40850a672eba314cc91f30",
+    "tag": "v0.2.0-beta.1",
+    "version": "0.2.0-beta.1"
   },
   "infrastructure-ha-monitor": {
     "commit": "5184c307a881dbf169862b8befba89a63f9b9b90",
@@ -24,11 +24,11 @@
     "version": "0.2.2"
   },
   "powerline2mqtt": {
-    "commit": "6f1a2fb3ff06fa9b9fb180737a49d9941a3fa4fa",
+    "commit": "500d2b3fdef9f2636773928290bfd473e6b1d929",
     "directory": "haos",
     "repository": "ChristophKomenda/powerline2mqtt",
-    "sha256": "2a0cb16af6a5235463e43dfa51af47d53ba3a056601083162cc86d22649ff4f4",
-    "tag": "v0.1.0-rc.5",
-    "version": "0.1.0-rc.5"
+    "sha256": "e9ad6c87a5d6fdd80458d3e7a4f18e99e8bfff5f72b2c7edf4a5d85c485e439b",
+    "tag": "v0.4.0-rc.1",
+    "version": "0.4.0-rc.1"
   }
 }

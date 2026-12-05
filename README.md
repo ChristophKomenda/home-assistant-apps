@@ -6,8 +6,9 @@
 
 **Connect. Monitor. Automate.**
 
-Local-first Home Assistant apps for hardware monitoring,
-network diagnostics and reliable self-hosted infrastructure.
+Local-first Home Assistant apps, integrations and tools
+for hardware intelligence, network diagnostics and
+reliable self-hosted infrastructure.
 
 [![Validation](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml)
 [![Build checks](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml)
@@ -16,6 +17,8 @@ network diagnostics and reliable self-hosted infrastructure.
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FChristophKomenda%2Fhome-assistant-apps)
 
 [Apps](#available-apps) ·
+[Integrations](#native-integrations-and-companions) ·
+[Developer tools](#developer-tools) ·
 [Quick start](#quick-start) ·
 [Compatibility](#compatibility-and-readiness) ·
 [Support](#support) ·
@@ -34,16 +37,35 @@ diagnostics into your existing Home Assistant environment.
 - **Open source:** Inspect, contribute to and improve the software.
 - **Community-driven:** Help validate new hardware and configurations.
 
+## Find the right solution
+
+| Your goal | Start here |
+| --- | --- |
+| Understand your infrastructure | [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) |
+| Monitor Raspberry Pi hardware | [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) |
+| Understand your Powerline network | [Powerline2MQTT](powerline2mqtt) |
+| Monitor a Windows computer | [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) |
+| Monitor a remote Bitcoin node | [Bitcoin Node Monitor](bitcoin-node-monitor) |
+| Operate a local Bitcoin node | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) |
+| Develop or validate hardware integrations | [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) |
+
+This repository is the entry point to an independent
+community ecosystem. Choose the installation method
+that matches your environment.
+
 ## Available apps
+
+These four applications are distributed directly through
+this Home Assistant Supervisor repository.
 
 <!-- app-catalog:begin -->
 
 | App | Version | Architecture |
 | --- | --- | --- |
-| <img src="assets/powerline2mqtt.svg" width="36" alt=""> **[Powerline2MQTT](powerline2mqtt)** | `0.1.0-rc.5` | aarch64, amd64 |
+| <img src="assets/powerline2mqtt.svg" width="36" alt=""> **[Powerline2MQTT](powerline2mqtt)** | `0.4.0-rc.1` | aarch64, amd64 |
 | <img src="assets/infrastructure-ha-monitor.svg" width="36" alt=""> **[Infrastructure HA Monitor](infrastructure-ha-monitor)** | `0.1.0-alpha.2` | aarch64, amd64 |
 | <img src="assets/pironman-ir-receiver.svg" width="36" alt=""> **[Pironman IR Receiver](pironman-ir-receiver)** | `0.2.2` | aarch64 |
-| <img src="assets/bitcoin-node-monitor.svg" width="36" alt=""> **[Bitcoin Node Monitor](bitcoin-node-monitor)** | `0.1.0-alpha.3` | aarch64, amd64 |
+| <img src="assets/bitcoin-node-monitor.svg" width="36" alt=""> **[Bitcoin Node Monitor](bitcoin-node-monitor)** | `0.2.0-beta.1` | aarch64, amd64 |
 
 - **[Powerline2MQTT](powerline2mqtt):** Monitor HomePlug networks and physical link quality.
 - **[Infrastructure HA Monitor](infrastructure-ha-monitor):** Correlate infrastructure incidents across Linux hosts.
@@ -97,17 +119,101 @@ Use the Pironman 5 Max infrared receiver with Home Assistant.
 
 ### Bitcoin Node Monitor
 
-Monitor the health of an existing Bitcoin Core node.
+Understand the health of an existing Bitcoin Core node
+with Remote Node Intelligence.
 
-- Blockchain synchronization and peer statistics
-- Network traffic and node uptime
-- Automatic MQTT discovery
+- Diagnostic health assessments and recommendations
+- Adaptive synchronization and backlog analysis
+- Optional local SQLite observation history
+- RPC collection-duration baselines
+- 38 MQTT discovery entities
+- Optional native companion and dashboard
 - Restricted RPC access and TLS support
 - No privileged container or Docker socket required
+
+The optional companion is installed separately using the
+upstream integration documentation.
+
+Full Home Assistant OS runtime validation remains pending.
 
 [Installation and security](bitcoin-node-monitor/DOCS.md) ·
 [Source project](https://github.com/ChristophKomenda/bitcoin-node-monitor) ·
 [Changelog](bitcoin-node-monitor/CHANGELOG.md)
+
+## Native integrations and companions
+
+These projects complement the apps above. They are
+installed separately, not distributed as Supervisor apps
+by this repository.
+
+| Project | Purpose |
+| --- | --- |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | Central infrastructure monitoring and operational dashboards |
+| [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | Local Raspberry Pi hardware monitoring and supported controls |
+| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | Windows endpoint monitoring through a host agent |
+| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | Network monitoring and native companion functionality |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | Infrastructure monitoring and cross-host correlation |
+| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | Local Node Intelligence and native companion |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | Remote Node Intelligence and native companion |
+
+Consult each upstream project for its supported
+installation methods, HACS availability, version and
+runtime validation status.
+
+Infrastructure NOC provides a potential central overview
+for the wider ecosystem. Direct compatibility with
+individual products must be validated separately.
+
+## Host-based tools
+
+Some applications need to run on the operating system
+that owns the hardware, network or service being monitored.
+
+- [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt):
+  Windows endpoint agent.
+- [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node):
+  Bitcoin Core deployment and local telemetry.
+- [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor):
+  Linux monitoring agents.
+- [Linux Dual WAN Failover](https://github.com/fidpa/linux-dual-wan-failover):
+  Independent upstream project for resilient Linux
+  connectivity, with community contributions.
+
+Host tools are not automatically installed when adding
+this Home Assistant app repository.
+
+## Developer tools
+
+Build integrations and validate device compatibility.
+
+### Python Pironman SDK & API Conformance Toolkit
+
+**Build. Validate. Ship with confidence.**
+
+- Asynchronous Python SDK for supported Pironman hardware
+- API contract and compatibility validation
+- Vendor API release comparisons
+- Reusable developer and integration tooling
+
+[GitHub project](https://github.com/ChristophKomenda/python-pironman)
+· [PyPI package](https://pypi.org/project/python-pironman/)
+
+The SDK is a Python package, not a Supervisor app.
+
+## Distribution boundaries
+
+| Distribution | Installation |
+| --- | --- |
+| HAOS apps | Add this repository to the Supervisor app store |
+| Native integrations | Follow the individual upstream HACS or manual installation instructions |
+| Host agents | Install on the supported external operating system |
+| Developer tools | Follow upstream Python package documentation |
+
+Only the apps in the generated app catalog are
+synchronized, packaged and validated by this repository.
+
+Linked projects maintain independent release channels,
+dependencies, documentation and validation evidence.
 
 ## Quick start
 
