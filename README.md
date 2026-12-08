@@ -6,9 +6,11 @@
 
 **Connect. Monitor. Automate.**
 
-Local-first Home Assistant apps, integrations and tools
-for hardware intelligence, network diagnostics and
-reliable self-hosted infrastructure.
+Discover local-first Home Assistant apps, native integrations,
+host agents and developer tools for hardware intelligence,
+network diagnostics and reliable self-hosted infrastructure.
+
+**One ecosystem. Multiple tools. Local control.**
 
 [![Validation](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml)
 [![Build checks](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml)
@@ -18,6 +20,7 @@ reliable self-hosted infrastructure.
 
 [Apps](#available-apps) ·
 [Integrations](#native-integrations-and-companions) ·
+[Releases](#upstream-release-overview) ·
 [Developer tools](#developer-tools) ·
 [Quick start](#quick-start) ·
 [Compatibility](#compatibility-and-readiness) ·
@@ -27,6 +30,15 @@ reliable self-hosted infrastructure.
 </div>
 
 ## Monitor what matters
+
+**Stay aware. Stay prepared. Stay in control.**
+
+Discover the right tool for your hardware, infrastructure
+and Home Assistant environment.
+
+Whether you operate a single Raspberry Pi, monitor multiple
+Linux hosts or diagnose a complex local network, start with
+the problem you want to solve.
 
 Bring local hardware, network connectivity and infrastructure
 diagnostics into your existing Home Assistant environment.
@@ -47,11 +59,27 @@ diagnostics into your existing Home Assistant environment.
 | Monitor a Windows computer | [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) |
 | Monitor a remote Bitcoin node | [Bitcoin Node Monitor](bitcoin-node-monitor) |
 | Operate a local Bitcoin node | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) |
+| Diagnose Linux forwarding and network boundaries | [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) |
 | Develop or validate hardware integrations | [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) |
 
 This repository is the entry point to an independent
 community ecosystem. Choose the installation method
 that matches your environment.
+
+## Choose your installation path
+
+| Your environment | Recommended starting point |
+| --- | --- |
+| Home Assistant OS | Add this repository to the Supervisor app store |
+| Home Assistant Container | Follow upstream native integration or standalone installation instructions |
+| HACS | Check the individual integration's installation guide |
+| Linux server | Install the appropriate host agent or diagnostic tool |
+| Windows computer | Install Windows2MQTT on the monitored endpoint |
+| Python development | Use the Python Pironman SDK and conformance toolkit |
+
+Not every project is a Supervisor app. Native integrations,
+host agents and Python packages have independent installation
+requirements and release channels.
 
 ## Available apps
 
@@ -155,6 +183,7 @@ by this repository.
 | [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | Infrastructure monitoring and cross-host correlation |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | Local Node Intelligence and native companion |
 | [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | Remote Node Intelligence and native companion |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | Linux forwarding diagnostics and preview Home Assistant integration |
 
 Consult each upstream project for its supported
 installation methods, HACS availability, version and
@@ -163,6 +192,35 @@ runtime validation status.
 Infrastructure NOC provides a potential central overview
 for the wider ecosystem. Direct compatibility with
 individual products must be validated separately.
+
+<!-- ecosystem-releases:begin -->
+
+## Upstream release overview
+
+Find the current published releases across the ecosystem.
+
+Snapshot: **2026-12-08**
+
+| Project | Stable release | Latest preview |
+| --- | --- | --- |
+| [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | [`v1.13.2`](https://github.com/ChristophKomenda/pironman5-homeassistant-container/releases/tag/v1.13.2) | — |
+| [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | [`v0.8.0`](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.8.0) | — |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | [`v1.5.0`](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.0) | — |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | [`v1.1.0`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.0) | [`v1.3.0-rc.2`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.3.0-rc.2) |
+| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | [`v0.2.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.2.1) | [`v0.4.0-rc.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.4.0-rc.1) |
+| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | [`v0.4.0`](https://github.com/ChristophKomenda/windows2mqtt/releases/tag/v0.4.0) | — |
+| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | [`v0.3.0`](https://github.com/ChristophKomenda/bitcoin-pi-node/releases/tag/v0.3.0) | — |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | [`v0.2.0`](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.0) | — |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | [`v0.4.0`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.4.0) | [`v0.5.0-rc.1`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.0-rc.1) |
+
+Stable upstream releases do not automatically imply
+stable Supervisor packaging, hardware compatibility
+or official HACS catalog availability.
+
+The Supervisor app catalog is maintained separately
+and may use different package versions.
+
+<!-- ecosystem-releases:end -->
 
 ## Host-based tools
 
@@ -175,6 +233,11 @@ that owns the hardware, network or service being monitored.
   Bitcoin Core deployment and local telemetry.
 - [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor):
   Linux monitoring agents.
+- [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge):
+  Linux forwarding and connectivity diagnostics.
+  The 0.5 release series introduces a preview native
+  Home Assistant integration.
+  Review upstream requirements before making firewall changes.
 - [Linux Dual WAN Failover](https://github.com/fidpa/linux-dual-wan-failover):
   Independent upstream project for resilient Linux
   connectivity, with community contributions.
@@ -318,11 +381,57 @@ Maintained by [Christoph Komenda](https://github.com/ChristophKomenda).
 
 ### How do I install these Home Assistant community apps?
 
-Use the repository installation link and follow the Installation section. Review each app’s validation status and documentation first.
+Use the repository installation link and follow the [Quick start](#quick-start) section. Review each app’s validation status and documentation first.
 
 ### Are all apps production-ready on Home Assistant OS?
 
 Not necessarily. The app catalog documents validation status separately for each app; experimental packaging is not equivalent to runtime validation.
+
+### Can I use these tools with Home Assistant Container?
+
+Yes, where supported by the individual upstream project.
+Home Assistant Container does not provide the Supervisor
+app store. Follow the relevant native integration, standalone
+container or host-agent installation instructions.
+
+### Are all integrations available in the default HACS catalog?
+
+No. HACS availability varies by project.
+Check the upstream installation documentation.
+
+A custom repository or pending catalog submission is not
+equivalent to an official default-catalog listing.
+
+### Can I monitor multiple Linux hosts with Home Assistant?
+
+Infrastructure HA Monitor provides cross-host monitoring
+and incident correlation. Infrastructure NOC provides a
+central infrastructure monitoring interface.
+
+Check the individual projects for supported deployment
+methods and integration compatibility.
+
+### Can I monitor Powerline adapters with Home Assistant?
+
+Powerline2MQTT provides local monitoring and diagnostics
+for supported HomePlug AV/AV2 adapters.
+
+Review hardware compatibility before installation.
+G.hn adapters are not supported.
+
+### Can I monitor Bitcoin Core with Home Assistant?
+
+Bitcoin Node Monitor focuses on an existing remote node.
+Bitcoin Pi Node focuses on local node deployment and telemetry.
+
+Both projects provide their own installation instructions,
+security requirements and validation evidence.
+
+### Does this repository require cloud services?
+
+The ecosystem is designed around local hardware,
+local services and self-hosted infrastructure.
+Individual project requirements may vary.
 
 <!-- github-seo:end -->
 
