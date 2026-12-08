@@ -5,6 +5,36 @@
 Lokale Hardwareüberwachung, Netzwerkdiagnostik und
 Infrastruktur-Monitoring für Home Assistant.
 
+## Ein Ökosystem. Acht Stable-Produkte.
+
+**Entdecken. Installieren. Verstehen. Handeln.**
+
+Das Community-Repository verbindet native
+Home-Assistant-Integrationen, Supervisor-Apps,
+Host-Agenten und Entwicklerwerkzeuge.
+
+Stand: 8. Dezember 2026.
+
+| Produkt | Stable-Version | HACS-Katalog |
+| --- | --- | --- |
+| Pironman 5 | v1.13.2 | Aufgenommen |
+| Powerline2MQTT | v0.2.2 | PR offen |
+| Infrastructure NOC | v1.1.0 | PR offen |
+| Infrastructure HA Monitor | v1.5.1 | PR offen |
+| Windows2MQTT | v0.4.1 | PR offen |
+| Bitcoin Pi Node | v0.3.1 | PR offen |
+| Bitcoin Node Monitor | v0.2.1 | Einreichung vorbereitet |
+| Linux DNAT Bridge | v0.5.0 | Einreichung vorbereitet |
+
+Zusätzlich steht das Python Pironman SDK v0.8.0
+als separates Entwicklerwerkzeug zur Verfügung.
+
+Die vier Supervisor-Apps werden unabhängig
+von den Upstream-Produkten versioniert.
+
+[Stable-Releases](../README.md#upstream-release-overview) ·
+[HACS-Status](../README.md#hacs-distribution-status)
+
 ## Verfügbare Apps
 
 | App | Anwendungsbereich |
@@ -32,6 +62,7 @@ das erweiterte Home-Assistant-Ökosystem.
 | [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | Linux-Agenten und Ereigniskorrelation |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | Local Node Intelligence |
 | [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | Remote Node Intelligence |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | Sichere Konnektivitätsdiagnostik und native Integration |
 | [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | Python SDK und API-Konformitätsprüfung |
 | [Linux Dual WAN Failover](https://github.com/fidpa/linux-dual-wan-failover) | Unabhängiges Upstream-Projekt zur WAN-Ausfallsicherheit |
 
@@ -46,6 +77,29 @@ das erweiterte Home-Assistant-Ökosystem.
 
 Nicht alle verlinkten Projekte sind als HAOS-App verfügbar.
 Ihre Versionierung und Validierung erfolgen unabhängig.
+
+## Linux DNAT Bridge v0.5.0
+
+Lokale Überwachung und Diagnose privater
+IPv4-Verbindungen mit historischer Konnektivitätsanalyse.
+
+- 156 erfolgreiche Core-Regressionstests.
+- 58 erfolgreiche Runtime-Prüfungen auf zwei HA-Versionen.
+- Verifiziertes HTTPS und Token-Authentifizierung.
+- Dynamische Multi-Host-Überwachung.
+- Automatische Wiederherstellung und Reauthentifizierung.
+- Fünf verifizierte Release-Artefakte.
+
+Die Integration verändert keine Firewall-Regeln.
+
+Die tatsächliche HACS-Installation und HAOS-Laufzeit
+wurden noch nicht separat validiert.
+
+Experimentelle Firewall-Mutationen sind nicht für
+produktive Migrationen empfohlen.
+
+[Stable-Release](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.0) ·
+[Technische Dokumentation](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/home-assistant.md)
 
 ## Installation
 
