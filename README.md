@@ -10,7 +10,7 @@ Discover local-first Home Assistant apps, native integrations,
 host agents and developer tools for hardware intelligence,
 network diagnostics and reliable self-hosted infrastructure.
 
-**One ecosystem. Multiple tools. Local control.**
+**One ecosystem. Eight stable products. Local control.**
 
 [![Validation](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml)
 [![Build checks](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml)
@@ -21,6 +21,7 @@ network diagnostics and reliable self-hosted infrastructure.
 [Apps](#available-apps) ·
 [Integrations](#native-integrations-and-companions) ·
 [Releases](#upstream-release-overview) ·
+[HACS](#hacs-distribution-status) ·
 [Developer tools](#developer-tools) ·
 [Quick start](#quick-start) ·
 [Compatibility](#compatibility-and-readiness) ·
@@ -48,6 +49,60 @@ diagnostics into your existing Home Assistant environment.
 - **Transparent:** Traceable upstream releases and validation.
 - **Open source:** Inspect, contribute to and improve the software.
 - **Community-driven:** Help validate new hardware and configurations.
+
+## One ecosystem. Independent products.
+
+**Discover. Install. Understand. Act.**
+
+Choose the right solution for your environment,
+understand its requirements and follow a clear
+installation journey.
+
+| Ecosystem component | Availability |
+| --- | --- |
+| Stable upstream products | 8 |
+| Stable Python SDK | 1 |
+| Direct Supervisor app packages | 4 |
+| HACS default catalog inclusions | 1 |
+| Open HACS submissions | 5 |
+| Additional prepared submissions | 2 |
+
+Distribution snapshot: December 8, 2026.
+
+The ecosystem connects independent projects without
+forcing them into a single deployment architecture.
+
+### Designed around your goals
+
+| Your need | Ecosystem response |
+| --- | --- |
+| Understand hardware health | Native hardware monitoring |
+| Recognize network instability | Connectivity intelligence |
+| Investigate infrastructure incidents | Cross-host diagnostics |
+| Monitor operating systems | Independent host agents |
+| Understand Bitcoin node health | Local and remote Node Intelligence |
+| Build reliable integrations | Python SDK and API conformance |
+| Update with confidence | Published validation and release evidence |
+| Choose the right installation | Environment-specific documentation |
+
+### Product lifecycle
+
+    Discover
+        |
+        +-- Understand requirements
+        |
+        +-- Choose installation method
+        |
+        +-- Install and configure
+        |
+        +-- Verify expected behavior
+        |
+        +-- Monitor and improve
+
+Stable upstream software does not imply stable
+Supervisor packaging or universal runtime compatibility.
+
+Each project documents its own validation boundaries.
 
 ## Find the right solution
 
@@ -183,7 +238,7 @@ by this repository.
 | [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | Infrastructure monitoring and cross-host correlation |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | Local Node Intelligence and native companion |
 | [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | Remote Node Intelligence and native companion |
-| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | Linux forwarding diagnostics and preview Home Assistant integration |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | Secure connectivity intelligence and native Home Assistant integration |
 
 Consult each upstream project for its supported
 installation methods, HACS availability, version and
@@ -205,13 +260,13 @@ Snapshot: **2026-12-08**
 | --- | --- | --- |
 | [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | [`v1.13.2`](https://github.com/ChristophKomenda/pironman5-homeassistant-container/releases/tag/v1.13.2) | — |
 | [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | [`v0.8.0`](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.8.0) | — |
-| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | [`v1.5.0`](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.0) | — |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | [`v1.5.1`](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.1) | — |
 | [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | [`v1.1.0`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.0) | [`v1.3.0-rc.2`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.3.0-rc.2) |
-| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | [`v0.2.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.2.1) | [`v0.4.0-rc.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.4.0-rc.1) |
-| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | [`v0.4.0`](https://github.com/ChristophKomenda/windows2mqtt/releases/tag/v0.4.0) | — |
-| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | [`v0.3.0`](https://github.com/ChristophKomenda/bitcoin-pi-node/releases/tag/v0.3.0) | — |
-| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | [`v0.2.0`](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.0) | — |
-| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | [`v0.4.0`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.4.0) | [`v0.5.0-rc.1`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.0-rc.1) |
+| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | [`v0.2.2`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.2.2) | [`v0.4.0-rc.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.4.0-rc.1) |
+| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | [`v0.4.1`](https://github.com/ChristophKomenda/windows2mqtt/releases/tag/v0.4.1) | — |
+| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | [`v0.3.1`](https://github.com/ChristophKomenda/bitcoin-pi-node/releases/tag/v0.3.1) | — |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | [`v0.2.1`](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.1) | — |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | [`v0.5.0`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.0) | — |
 
 Stable upstream releases do not automatically imply
 stable Supervisor packaging, hardware compatibility
@@ -221,6 +276,102 @@ The Supervisor app catalog is maintained separately
 and may use different package versions.
 
 <!-- ecosystem-releases:end -->
+
+## HACS distribution status
+
+Native integrations and companions are maintained in
+their independent upstream repositories.
+
+They are not automatically installed when adding
+this Supervisor app repository.
+
+| Integration | Stable release | Default catalog status |
+| --- | --- | --- |
+| [Pironman 5](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | v1.13.2 | [Included](https://github.com/hacs/default/pull/12242) |
+| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | v0.2.2 | [Open PR #15285](https://github.com/hacs/default/pull/15285) |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | v1.1.0 | [Open PR #15895](https://github.com/hacs/default/pull/15895) |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | v1.5.1 | [Open PR #15899](https://github.com/hacs/default/pull/15899) |
+| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | v0.4.1 | [Open PR #15900](https://github.com/hacs/default/pull/15900) |
+| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | v0.3.1 | [Open PR #15901](https://github.com/hacs/default/pull/15901) |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | v0.2.1 | Submission prepared |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | v0.5.0 | Submission prepared |
+
+Status recorded on December 8, 2026.
+
+Prepared submissions remain queued until additional
+upstream pull request slots become available.
+
+### Install the right integration
+
+1. Open the individual upstream repository.
+2. Review Home Assistant version requirements.
+3. Review host service and hardware requirements.
+4. Follow the documented custom integration installation.
+5. Restart Home Assistant when required.
+6. Configure the integration and verify expected entities.
+
+Use the distribution mechanism supported by your
+Home Assistant version.
+
+Official default catalog inclusion, custom repository
+compatibility and successful runtime installation
+are distinct milestones.
+
+## Featured stable release: Linux DNAT Bridge
+
+**Preserve connectivity. Detect failures.
+Restore confidence.**
+
+[![Stable release](https://img.shields.io/github/v/release/ChristophKomenda/linux-dnat-bridge?label=stable)](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/latest)
+[![HACS validation](https://github.com/ChristophKomenda/linux-dnat-bridge/actions/workflows/hacs-validation.yml/badge.svg)](https://github.com/ChristophKomenda/linux-dnat-bridge/actions/workflows/hacs-validation.yml)
+
+Linux DNAT Bridge provides local-first diagnostics
+for private IPv4 connectivity and forwarding boundaries.
+
+It combines standalone Linux tooling with a secure,
+read-only HTTPS API and a native Home Assistant
+monitoring integration.
+
+### Connectivity intelligence
+
+- Direct and redirected TCP observations.
+- Historical connectivity diagnostics.
+- Flapping and instability detection.
+- Independent multi-host monitoring.
+- Dynamic entity discovery.
+- Automatic authentication recovery.
+- Native responsive connectivity dashboard.
+
+### Release-specific validation
+
+| Quality milestone | Result |
+| --- | ---: |
+| Core regression | 156/156 |
+| HA Container 2026.11.1 | 29/29 runtime checks |
+| HA Container 2026.12.0 | 29/29 runtime checks |
+| Published release assets | 5/5 verified |
+| HACS and Hassfest | Passed |
+
+The final runtime validation used isolated ARM64
+Docker environments and synthetic observations.
+
+The native integration requires a compatible
+Linux host service, a trusted HTTPS certificate
+and a read-only bearer token.
+
+Actual HACS installation, HAOS runtime and
+integrated Lovelace rendering remain unverified.
+
+Experimental firewall mutation is not recommended
+for production migration.
+
+Linux DNAT Bridge is not packaged as a Supervisor
+app by this repository.
+
+[Explore Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) ·
+[Stable release](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.0) ·
+[Runtime evidence](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/validation/extended-runtime-reliability.md) ·
+[Integration documentation](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/home-assistant.md)
 
 ## Host-based tools
 
@@ -235,8 +386,8 @@ that owns the hardware, network or service being monitored.
   Linux monitoring agents.
 - [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge):
   Linux forwarding and connectivity diagnostics.
-  The 0.5 release series introduces a preview native
-  Home Assistant integration.
+  Stable v0.5.0 includes a native read-only
+  Home Assistant monitoring integration.
   Review upstream requirements before making firewall changes.
 - [Linux Dual WAN Failover](https://github.com/fidpa/linux-dual-wan-failover):
   Independent upstream project for resilient Linux
@@ -262,6 +413,25 @@ Build integrations and validate device compatibility.
 · [PyPI package](https://pypi.org/project/python-pironman/)
 
 The SDK is a Python package, not a Supervisor app.
+
+## Hardware and API compatibility
+
+The Pironman ecosystem connects physical hardware,
+native integrations and reusable developer tooling.
+
+The published Python SDK and API Conformance Toolkit
+help developers assess supported hardware APIs,
+document compatibility and reproduce validation results.
+
+Hardware-specific support is documented by the
+individual upstream projects.
+
+New hardware evaluation does not automatically imply
+integration compatibility or completed validation.
+
+[Python SDK](https://github.com/ChristophKomenda/python-pironman) ·
+[API conformance tooling](https://github.com/ChristophKomenda/python-pironman) ·
+[Pironman integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
 
 ## Distribution boundaries
 
@@ -426,6 +596,35 @@ Bitcoin Pi Node focuses on local node deployment and telemetry.
 
 Both projects provide their own installation instructions,
 security requirements and validation evidence.
+
+### Can I monitor Linux endpoint connectivity?
+
+Yes. Linux DNAT Bridge v0.5.0 provides standalone
+Linux diagnostics and a native monitoring integration.
+
+It supports independent HTTPS API hosts,
+historical observations and connectivity dashboards.
+
+The Home Assistant integration does not modify
+firewall rules.
+
+### Are stable integrations the same as stable apps?
+
+No. Independent upstream releases and Supervisor
+app packages have separate versions and validation
+requirements.
+
+Review both the upstream release notes and the
+app-specific compatibility information.
+
+### How many integrations are in the HACS default catalog?
+
+At the December 8, 2026 snapshot, one integration
+is included, five submissions are open and two
+additional submissions are prepared.
+
+See the [distribution overview](#hacs-distribution-status)
+for individual project status.
 
 ### Does this repository require cloud services?
 
