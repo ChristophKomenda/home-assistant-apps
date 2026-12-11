@@ -8,9 +8,9 @@
 
 Discover local-first Home Assistant apps, native integrations,
 host agents and developer tools for hardware intelligence,
-network diagnostics and reliable self-hosted infrastructure.
+network diagnostics, security observability and reliable self-hosted infrastructure.
 
-**One ecosystem. Eight stable products. Local control.**
+**One ecosystem. Independent products. Local control.**
 
 [![Validation](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml)
 [![Build checks](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml)
@@ -80,6 +80,7 @@ forcing them into a single deployment architecture.
 | Recognize network instability | Connectivity intelligence |
 | Investigate infrastructure incidents | Cross-host diagnostics |
 | Monitor operating systems | Independent host agents |
+| Assess Linux security posture | Firewall and SSH security observability |
 | Understand Bitcoin node health | Local and remote Node Intelligence |
 | Build reliable integrations | Python SDK and API conformance |
 | Update with confidence | Published validation and release evidence |
@@ -115,6 +116,7 @@ Each project documents its own validation boundaries.
 | Monitor a remote Bitcoin node | [Bitcoin Node Monitor](bitcoin-node-monitor) |
 | Operate a local Bitcoin node | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) |
 | Diagnose Linux forwarding and network boundaries | [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) |
+| Monitor Linux firewall security and configuration drift | [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) |
 | Develop or validate hardware integrations | [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) |
 
 This repository is the entry point to an independent
@@ -239,6 +241,7 @@ by this repository.
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | Local Node Intelligence and native companion |
 | [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | Remote Node Intelligence and native companion |
 | [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | Secure connectivity intelligence and native Home Assistant integration |
+| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | Multi-host firewall and SSH security assessment via MQTT |
 
 Consult each upstream project for its supported
 installation methods, HACS availability, version and
@@ -373,6 +376,71 @@ app by this repository.
 [Runtime evidence](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/validation/extended-runtime-reliability.md) ·
 [Integration documentation](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/home-assistant.md)
 
+## Featured release: Linux Firewall Monitor
+
+**Observe security posture. Detect drift. Stay informed.**
+
+[![Release](https://img.shields.io/github/v/release/ChristophKomenda/linux-firewall-monitor)](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/latest)
+[![License](https://img.shields.io/github/license/ChristophKomenda/linux-firewall-monitor)](https://github.com/ChristophKomenda/linux-firewall-monitor)
+
+Linux Firewall Monitor combines an independent Linux host
+collector with a native Home Assistant integration for
+local-first security observability.
+
+### Security intelligence
+
+- **Security posture assessment:** Firewall policies,
+  UFW status and SSH configuration.
+- **Configuration drift detection:** Recognize changes
+  against a known configuration baseline.
+- **Docker security awareness:** Identify configurations
+  requiring additional firewall review.
+- **Multi-host monitoring:** Independent security
+  summaries for multiple Linux systems via MQTT.
+- **Availability and recovery:** Detect stale telemetry
+  and recover when fresh observations arrive.
+- **Native Home Assistant experience:** Config flow,
+  device entities and English/German translations.
+
+### Release-specific validation
+
+| Quality milestone | Result |
+| --- | ---: |
+| Regression tests | 13/13 |
+| Feature-branch CI | 8/8 |
+| Main-branch CI | 4/4 |
+| Isolated runtime checks | 21/21 |
+| Availability timeout | 300.3 seconds |
+| HACS and Hassfest | Passed |
+
+Runtime validation was performed with synthetic MQTT
+observations in isolated Home Assistant Container
+2026.12.2 test environments.
+
+### Installation and compatibility
+
+- Home Assistant 2026.12.0 or later.
+- Separately installed Linux host collector.
+- Compatible MQTT broker.
+- HACS-compatible native integration.
+
+Official HACS default catalog inclusion, installation
+through HACS, integration unload/reload and collector
+upgrade validation remain pending.
+
+The collector is read-only by application design,
+but requires privileged host access. This is not an
+enforced privilege boundary or security certification.
+
+Review MQTT security and host permissions before deployment.
+
+Linux Firewall Monitor is not distributed as a
+Supervisor app by this repository.
+
+[Explore Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) ·
+[Release v0.2.0](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.0) ·
+[Installation and documentation](https://github.com/ChristophKomenda/linux-firewall-monitor#readme)
+
 ## Host-based tools
 
 Some applications need to run on the operating system
@@ -389,6 +457,10 @@ that owns the hardware, network or service being monitored.
   Stable v0.5.0 includes a native read-only
   Home Assistant monitoring integration.
   Review upstream requirements before making firewall changes.
+- [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor):
+  Linux firewall posture, SSH configuration and
+  configuration drift monitoring.
+  The host collector is installed separately.
 - [Linux Dual WAN Failover](https://github.com/fidpa/linux-dual-wan-failover):
   Independent upstream project for resilient Linux
   connectivity, with community contributions.
@@ -607,6 +679,18 @@ historical observations and connectivity dashboards.
 
 The Home Assistant integration does not modify
 firewall rules.
+
+### Can I monitor Linux firewall security with Home Assistant?
+
+Yes. Linux Firewall Monitor provides MQTT-based multi-host
+security assessments, configuration drift detection and
+Docker firewall review indicators.
+
+The native integration is HACS-compatible and requires
+a separately installed Linux host collector.
+
+It monitors security configuration without modifying
+firewall rules. Official HACS catalog inclusion remains pending.
 
 ### Are stable integrations the same as stable apps?
 
