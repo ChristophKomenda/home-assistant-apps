@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from sync_upstream import select, version_key
+from sync_upstream import app_releases, select, version_key
 
 
 def release(tag, pre=False, draft=False):
@@ -38,6 +38,23 @@ class SelectionTests(unittest.TestCase):
         self.assertIsNone(
             select(r, 'v', '0.1.0', True)
         )
+
+
+class AppReleaseTests(unittest.TestCase):
+    def test_integration_only_releases_are_not_app_updates(self):
+        releases = [release('v0.2.0'), release('v0.2.1'),
+                    release('v0.2.0-beta.1', True)]
+        self.assertIsNone(select(app_releases('bitcoin-node-monitor', releases),
+                                 'v', '0.2.0-beta.1', True))
+
+    def test_future_bitcoin_release_is_still_validated(self):
+        releases = [release('v0.2.1'), release('v0.2.2')]
+        self.assertEqual(select(app_releases('bitcoin-node-monitor', releases),
+                                'v', '0.2.0-beta.1', True)[1], 'v0.2.2')
+
+    def test_exclusion_is_scoped_to_bitcoin_app(self):
+        releases = [release('v0.2.1')]
+        self.assertEqual(list(app_releases('powerline2mqtt', releases)), releases)
 
 
 class PaginationTests(unittest.TestCase):
