@@ -21,6 +21,21 @@ APPS = {
     'powerline2mqtt': ('ChristophKomenda/powerline2mqtt', 'haos', 'v', True),
     'pironman-ir-receiver': ('ChristophKomenda/home-assistant-addon', 'pironman-ir-receiver', 'pironman-ir-v', False),
 }
+# These integration-only releases still contain the unchanged experimental
+# HAOS app 0.2.0-beta.1 (verified at both published tags). Do not import
+# them as app releases; future tags remain subject to strict validation.
+NON_APP_RELEASES = {
+    'bitcoin-node-monitor': frozenset({'v0.2.0', 'v0.2.1'}),
+}
+
+def app_releases(slug, releases):
+    excluded = NON_APP_RELEASES.get(slug, ())
+    for release in releases:
+        if release.get('tag_name') in excluded:
+            print(f"{slug}: ignoring integration-only release {release['tag_name']}")
+            continue
+        yield release
+
 VERSION = re.compile(r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.(0|[1-9]\d*))?\Z')
 
 def version_key(value):
@@ -182,7 +197,7 @@ def main():
         for slug, (repo, directory, prefix, allow_pre) in APPS.items():
             releases = fetch_releases(repo)
             candidate = select(
-                releases, prefix,
+                app_releases(slug, releases), prefix,
                 lock[slug]['version'], allow_pre
             )
             if not candidate:
