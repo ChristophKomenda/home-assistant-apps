@@ -13,25 +13,30 @@ Das Community-Repository verbindet native
 Home-Assistant-Integrationen, Supervisor-Apps,
 Host-Agenten und Entwicklerwerkzeuge.
 
-Stand: 26. Dezember 2026.
+Stand: 28. Dezember 2026.
 
 | Produkt | Stable-Version | HACS-Katalog |
 | --- | --- | --- |
 | Pironman 5 | v1.14.0 | Aufgenommen |
 | Powerline2MQTT | v0.2.2 | Aufgenommen |
-| Infrastructure NOC | v1.1.1 | PR offen |
-| Infrastructure HA Monitor | v1.5.2 | PR offen |
+| Infrastructure NOC | v1.1.2 | Aufgenommen |
+| Infrastructure HA Monitor | v1.5.3 | Aufgenommen |
 | Windows2MQTT | v0.4.2 | Aufgenommen |
 | Bitcoin Pi Node | v0.3.2 | Aufgenommen |
 | Bitcoin Node Monitor | v0.2.1 | PR offen |
-| Linux DNAT Bridge | v0.5.1 | PR offen |
+| Linux DNAT Bridge | v0.5.2 | Aufgenommen |
 | Linux Firewall Monitor | v0.2.0 | PR offen |
 
 Zusätzlich steht das Python Pironman SDK v1.0.1
 als separates Entwicklerwerkzeug zur Verfügung.
 
-Vier Integrationen sind im HACS-Standardkatalog enthalten,
-fünf Einreichungen sind offen.
+Sieben Integrationen sind im HACS-Standardkatalog enthalten,
+zwei Einreichungen sind offen: Bitcoin Node Monitor und Linux Firewall Monitor.
+
+**Meilenstein am 28. Dezember:** Infrastructure NOC,
+Infrastructure HA Monitor und Linux DNAT Bridge wurden in den
+HACS-Standardkatalog aufgenommen. Das ist keine Aussage über
+eine HAOS-App-Verfügbarkeit oder neue Laufzeittests.
 
 Die vier Supervisor-Apps werden unabhängig
 von den Upstream-Produkten versioniert. Das experimentelle
@@ -87,23 +92,25 @@ Ihre Versionierung und Validierung erfolgen unabhängig.
 
 ## Aktuelle Maintenance-Releases
 
-- **Infrastructure NOC v1.1.1:** Generische Discovery und HACS-Installationsanleitung; isolierte Neuinstallation und Upgrade erfolgreich. [Release](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.1).
-- **Infrastructure HA Monitor v1.5.2:** Aktualisierte Installations- und Watchdog-Dokumentation; keine neue Laufzeitvalidierung. [Release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.2).
+- **Infrastructure NOC v1.1.2:** Gespeicherte Discovery-Filter lassen sich leeren; 40 Regressionstests und 6/6 CI-Jobs erfolgreich. Minimaler Backport auf v1.1.1; keine neuen Laufzeittests. [Release](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.2).
+- **Infrastructure HA Monitor v1.5.3:** MQTT-Discovery meldet die tatsächlich installierte Agent-Version; 462 lokale Unit-Tests erfolgreich. Das experimentelle Supervisor-Paket bleibt bei 0.1.0-alpha.2. Keine neue Laufzeitvalidierung. [Release](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.3).
 
-## Linux DNAT Bridge v0.5.1
+## Linux DNAT Bridge v0.5.2
 
 Lokale Überwachung und Diagnose privater
 IPv4-Verbindungen mit historischer Konnektivitätsanalyse.
 
-- v0.5.1: 156 Core-Regressionstests, 20 HA-Client- und 18 Frontend-Tests erfolgreich.
+- v0.5.2: 156 Core-Regressionstests, 20 HA-Client- und 18 Frontend-Tests erfolgreich.
 - v0.5.0: 58 erfolgreiche Runtime-Prüfungen auf zwei HA-Versionen.
 - Verifiziertes HTTPS und Token-Authentifizierung.
 - Dynamische Multi-Host-Überwachung.
 - Automatische Wiederherstellung und Reauthentifizierung.
-- v0.5.1: 9/9 CI-Jobs erfolgreich; Wheel, Quellarchiv und SHA256-Prüfsummen veröffentlicht.
+- v0.5.2: 9/9 CI-Jobs erfolgreich; Wheel, Quellarchiv und SHA256-Prüfsummen veröffentlicht.
 
-v0.5.1 aktualisiert Dokumentation und Versionsmetadaten;
-es werden keine neuen Laufzeit- oder Hardwaretests behauptet.
+v0.5.2 nutzt den nativen Home-Assistant-Options-Reload
+und entfernt den redundanten Update-Listener, um doppelte
+Reloads bei Reauthentifizierung und Rekonfiguration zu vermeiden.
+Es werden keine neuen Laufzeit- oder Hardwaretests behauptet.
 Die Home-Assistant-Integration verändert keine Firewall-Regeln.
 
 Die tatsächliche HACS-Installation und HAOS-Laufzeit
@@ -112,7 +119,7 @@ wurden noch nicht separat validiert.
 Experimentelle Firewall-Mutationen sind nicht für
 produktive Migrationen empfohlen.
 
-[Stable-Release](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.1) ·
+[Stable-Release](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.2) ·
 [Technische Dokumentation](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/home-assistant.md)
 
 ## Installation
