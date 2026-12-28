@@ -63,10 +63,10 @@ installation journey.
 | Stable upstream products | 9 |
 | Stable Python SDK | 1 |
 | Direct Supervisor app packages | 4 |
-| HACS default catalog inclusions | 4 |
-| Open HACS submissions | 5 |
+| HACS default catalog inclusions | 7 |
+| Open HACS submissions | 2 |
 
-Distribution snapshot: December 26, 2026.
+Distribution snapshot: December 28, 2026.
 
 The ecosystem connects independent projects without
 forcing them into a single deployment architecture.
@@ -256,19 +256,19 @@ individual products must be validated separately.
 
 Find the current published releases across the ecosystem.
 
-Snapshot: **2026-12-26**
+Snapshot: **2026-12-28**
 
 | Project | Stable release | Latest preview |
 | --- | --- | --- |
 | [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | [`v1.14.0`](https://github.com/ChristophKomenda/pironman5-homeassistant-container/releases/tag/v1.14.0) | — |
 | [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | [`v1.0.1`](https://github.com/ChristophKomenda/python-pironman/releases/tag/v1.0.1) | — |
-| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | [`v1.5.2`](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.2) | — |
-| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | [`v1.1.1`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.1) | [`v1.4.0-rc.3`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.3) |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | [`v1.5.3`](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.3) | — |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | [`v1.1.2`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.2) | [`v1.4.0-rc.3`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.3) |
 | [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | [`v0.2.2`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.2.2) | [`v0.4.0-rc.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.4.0-rc.1) |
 | [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | [`v0.4.2`](https://github.com/ChristophKomenda/windows2mqtt/releases/tag/v0.4.2) | — |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | [`v0.3.2`](https://github.com/ChristophKomenda/bitcoin-pi-node/releases/tag/v0.3.2) | — |
 | [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | [`v0.2.1`](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.1) | — |
-| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | [`v0.5.1`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.1) | — |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | [`v0.5.2`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.2) | — |
 | [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | [`v0.2.0`](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.0) | — |
 
 Stable upstream releases do not automatically imply
@@ -294,18 +294,25 @@ this Supervisor app repository.
 | --- | --- | --- |
 | [Pironman 5](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | v1.14.0 | [Included](https://github.com/hacs/default/pull/12242) |
 | [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | v0.2.2 | [Included](https://github.com/hacs/default/pull/15285) |
-| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | v1.1.1 | [Open PR #15895](https://github.com/hacs/default/pull/15895) |
-| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | v1.5.2 | [Open PR #15899](https://github.com/hacs/default/pull/15899) |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | v1.1.2 | [Included](https://github.com/hacs/default/pull/15895) |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | v1.5.3 | [Included](https://github.com/hacs/default/pull/15899) |
 | [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | v0.4.2 | [Included](https://github.com/hacs/default/pull/15900) |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | v0.3.2 | [Included](https://github.com/hacs/default/pull/15901) |
 | [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | v0.2.1 | [Open PR #16389](https://github.com/hacs/default/pull/16389) |
-| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | v0.5.1 | [Open PR #16172](https://github.com/hacs/default/pull/16172) |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | v0.5.2 | [Included](https://github.com/hacs/default/pull/16172) |
 | [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | v0.2.0 | [Open PR #16390](https://github.com/hacs/default/pull/16390) |
 
-Status recorded on December 26, 2026.
+Status recorded on December 28, 2026.
 
-Four integrations are listed in the default catalog; five submissions
-remain open. An open submission is not approval or a catalog listing.
+Seven integrations are listed in the default catalog; two submissions
+remain open: Bitcoin Node Monitor and Linux Firewall Monitor.
+
+**December 28 milestone:** Infrastructure NOC, Infrastructure HA Monitor
+and Linux DNAT Bridge have joined the HACS default catalog. Their latest
+stable maintenance releases are listed above. Catalog inclusion does not
+imply HAOS app availability or a new live installation test.
+
+An open submission is not approval or a catalog listing.
 
 ### Install the right integration
 
@@ -325,9 +332,9 @@ are distinct milestones.
 
 ## Recent maintenance releases
 
-- **Infrastructure NOC v1.1.1:** Minimal HACS review backport with neutral discovery and HACS-first setup documentation. The isolated Home Assistant 2026.12.2 test passed fresh setup and upgrade from v1.1.0; the actual HACS download was not tested. [Release notes](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.1) · [Runtime evidence](https://github.com/ChristophKomenda/infrastructure-noc/actions/runs/51796718852).
-- **Infrastructure HA Monitor v1.5.2:** Installation and watchdog documentation aligned with the native integration (459 regression tests; no new runtime validation). [Release notes](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.2).
-- **Linux DNAT Bridge v0.5.1:** HACS/Marketplace setup documentation and synchronized version metadata; validation details below.
+- **Infrastructure NOC v1.1.2:** Saved discovery filters can now be cleared in the options flow. Minimal backport to stable v1.1.1; 40 regression tests and 6/6 CI jobs passed. The earlier v1.1.1 isolated Home Assistant test passed fresh setup and upgrade; no new runtime test for v1.1.2 is claimed. [Release notes](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.2) · [v1.1.1 runtime evidence](https://github.com/ChristophKomenda/infrastructure-noc/actions/runs/51796718852).
+- **Infrastructure HA Monitor v1.5.3:** MQTT discovery reports the installed Linux agent version instead of a hard-coded value; 462 local unit tests passed. The experimental Supervisor package remains 0.1.0-alpha.2; no new runtime validation. [Release notes](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.3).
+- **Linux DNAT Bridge v0.5.2:** Native options-flow reload handling prevents duplicate reloads during reauthentication and reconfiguration; validation details below.
 
 ## Featured stable release: Linux DNAT Bridge
 
@@ -358,18 +365,19 @@ monitoring integration.
 
 | Quality milestone | Result |
 | --- | ---: |
-| v0.5.1 core regression | 156/156 |
-| v0.5.1 Home Assistant client contract tests | 20/20 |
-| v0.5.1 frontend tests | 18/18 |
-| v0.5.1 release CI | 9/9 |
+| v0.5.2 core regression | 156/156 |
+| v0.5.2 Home Assistant client contract tests | 20/20 |
+| v0.5.2 frontend tests | 18/18 |
+| v0.5.2 release CI | 9/9 |
 | v0.5.0 HA Container 2026.11.1 | 29/29 runtime checks |
 | v0.5.0 HA Container 2026.12.0 | 29/29 runtime checks |
 | HACS and Hassfest | Passed |
 
-v0.5.1 is a documentation and metadata maintenance release.
+v0.5.2 uses Home Assistant's native options reload mechanism
+and removes the redundant entry update listener.
 The earlier v0.5.0 runtime validation used isolated ARM64
 Docker environments and synthetic observations; no new
-runtime or hardware validation is claimed for v0.5.1.
+runtime or hardware validation is claimed for v0.5.2.
 
 The native integration requires a compatible
 Linux host service, a trusted HTTPS certificate
@@ -385,7 +393,7 @@ Linux DNAT Bridge is not packaged as a Supervisor
 app by this repository.
 
 [Explore Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) ·
-[Stable release](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.1) ·
+[Stable release](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.2) ·
 [Runtime evidence](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/validation/extended-runtime-reliability.md) ·
 [Integration documentation](https://github.com/ChristophKomenda/linux-dnat-bridge/blob/main/docs/home-assistant.md)
 
@@ -467,7 +475,7 @@ that owns the hardware, network or service being monitored.
   Linux monitoring agents.
 - [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge):
   Linux forwarding and connectivity diagnostics.
-  Stable v0.5.1 includes a native read-only
+  Stable v0.5.2 includes a native read-only
   Home Assistant monitoring integration.
   Review upstream requirements before making firewall changes.
 - [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor):
@@ -684,7 +692,7 @@ security requirements and validation evidence.
 
 ### Can I monitor Linux endpoint connectivity?
 
-Yes. Linux DNAT Bridge v0.5.1 provides standalone
+Yes. Linux DNAT Bridge v0.5.2 provides standalone
 Linux diagnostics and a native monitoring integration.
 
 It supports independent HTTPS API hosts,
@@ -716,8 +724,8 @@ app-specific compatibility information.
 
 ### How many integrations are in the HACS default catalog?
 
-At the December 26, 2026 snapshot, four integrations
-are included and five submissions are open.
+At the December 28, 2026 snapshot, seven integrations
+are included and two submissions are open.
 
 See the [distribution overview](#hacs-distribution-status)
 for individual project status.
