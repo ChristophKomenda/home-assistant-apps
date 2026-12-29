@@ -13,7 +13,7 @@ Das Community-Repository verbindet native
 Home-Assistant-Integrationen, Supervisor-Apps,
 Host-Agenten und Entwicklerwerkzeuge.
 
-Stand: 28. Dezember 2026.
+Stand: 29. Dezember 2026.
 
 | Produkt | Stable-Version | HACS-Katalog |
 | --- | --- | --- |
@@ -23,25 +23,29 @@ Stand: 28. Dezember 2026.
 | Infrastructure HA Monitor | v1.5.3 | Aufgenommen |
 | Windows2MQTT | v0.4.2 | Aufgenommen |
 | Bitcoin Pi Node | v0.3.2 | Aufgenommen |
-| Bitcoin Node Monitor | v0.2.1 | PR offen |
+| Bitcoin Node Monitor | v0.2.2 | Aufgenommen |
 | Linux DNAT Bridge | v0.5.2 | Aufgenommen |
-| Linux Firewall Monitor | v0.2.0 | PR offen |
+| Linux Firewall Monitor | v0.2.1 | Aufgenommen |
 
 Zusätzlich steht das Python Pironman SDK v1.0.1
-als separates Entwicklerwerkzeug zur Verfügung.
+als separates Entwicklerwerkzeug zur Verfügung. Die Alpha-Versionen
+v1.1.0-alpha.1 (SDK) und v1.15.0-alpha.1 (Pironman-Integration)
+sind Entwicklungsvorschauen; die echte Ultra-Hardwarevalidierung steht aus.
 
-Sieben Integrationen sind im HACS-Standardkatalog enthalten,
-zwei Einreichungen sind offen: Bitcoin Node Monitor und Linux Firewall Monitor.
+**Alle neun eingereichten Integrationen sind im HACS-Standardkatalog enthalten.**
+Es sind keine HACS-Einreichungen mehr offen.
 
-**Meilenstein am 28. Dezember:** Infrastructure NOC,
-Infrastructure HA Monitor und Linux DNAT Bridge wurden in den
-HACS-Standardkatalog aufgenommen. Das ist keine Aussage über
-eine HAOS-App-Verfügbarkeit oder neue Laufzeittests.
+**Meilenstein am 28.–29. Dezember:** Infrastructure NOC,
+Infrastructure HA Monitor, Linux DNAT Bridge, Linux Firewall Monitor
+und Bitcoin Node Monitor wurden in den HACS-Standardkatalog aufgenommen.
+Das ist keine Aussage über eine HAOS-App-Verfügbarkeit oder neue Laufzeittests.
 
 Die vier Supervisor-Apps werden unabhängig
 von den Upstream-Produkten versioniert. Das experimentelle
 Bitcoin-Node-Monitor-App-Paket bleibt bei 0.2.0-beta.1,
-obwohl die Upstream-Integration v0.2.1 stabil veröffentlicht ist.
+obwohl die Upstream-Integration v0.2.2 stabil veröffentlicht ist.
+Die HACS-Integration wird separat installiert und benötigt die laufende App.
+[HACS-Schnellstart und Migration](https://github.com/ChristophKomenda/bitcoin-node-monitor#install-the-home-assistant-integration-hacs).
 
 [Stable-Releases](../README.md#upstream-release-overview) ·
 [HACS-Status](../README.md#hacs-distribution-status)
@@ -81,8 +85,8 @@ das erweiterte Home-Assistant-Ökosystem.
 ### Die richtige Installationsmethode
 
 - **HAOS-Apps:** Direkt aus diesem App-Repository.
-- **Native Integrationen:** Entsprechend der Anleitung
-  des jeweiligen Projekts über HACS oder manuell.
+- **Native Integrationen:** In HACS nach dem jeweiligen Projekt suchen
+  und der Upstream-Installationsanleitung folgen.
 - **Host-Agenten:** Auf dem zu überwachenden Betriebssystem.
 - **Entwicklerwerkzeuge:** Über die jeweilige Python-
   und Entwicklerdokumentation.
