@@ -63,10 +63,10 @@ installation journey.
 | Stable upstream products | 9 |
 | Stable Python SDK | 1 |
 | Direct Supervisor app packages | 4 |
-| HACS default catalog inclusions | 7 |
-| Open HACS submissions | 2 |
+| HACS default catalog inclusions | 9 |
+| Open HACS submissions | 0 |
 
-Distribution snapshot: December 28, 2026.
+Distribution snapshot: December 29, 2026.
 
 The ecosystem connects independent projects without
 forcing them into a single deployment architecture.
@@ -215,8 +215,12 @@ with Remote Node Intelligence.
 - Restricted RPC access and TLS support
 - No privileged container or Docker socket required
 
-The optional companion is installed separately using the
-upstream integration documentation.
+The optional native companion is included in the HACS default catalog.
+Install it separately through HACS while the monitor app is running and
+connected to MQTT; then add Bitcoin Node Monitor under Devices & services.
+
+[HACS integration quick-start](https://github.com/ChristophKomenda/bitcoin-node-monitor#install-the-home-assistant-integration-hacs) ·
+[Companion requirements and migration](https://github.com/ChristophKomenda/bitcoin-node-monitor/blob/main/docs/home-assistant-companion.md)
 
 Full Home Assistant OS runtime validation remains pending.
 
@@ -256,20 +260,20 @@ individual products must be validated separately.
 
 Find the current published releases across the ecosystem.
 
-Snapshot: **2026-12-28**
+Snapshot: **2026-12-29**
 
 | Project | Stable release | Latest preview |
 | --- | --- | --- |
-| [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | [`v1.14.0`](https://github.com/ChristophKomenda/pironman5-homeassistant-container/releases/tag/v1.14.0) | — |
-| [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | [`v1.0.1`](https://github.com/ChristophKomenda/python-pironman/releases/tag/v1.0.1) | — |
+| [Pironman 5 Integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | [`v1.14.0`](https://github.com/ChristophKomenda/pironman5-homeassistant-container/releases/tag/v1.14.0) | [`v1.15.0-alpha.1`](https://github.com/ChristophKomenda/pironman5-homeassistant-container/releases/tag/v1.15.0-alpha.1) |
+| [Python Pironman SDK](https://github.com/ChristophKomenda/python-pironman) | [`v1.0.1`](https://github.com/ChristophKomenda/python-pironman/releases/tag/v1.0.1) | [`v1.1.0-alpha.1`](https://github.com/ChristophKomenda/python-pironman/releases/tag/v1.1.0-alpha.1) |
 | [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | [`v1.5.3`](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.3) | — |
 | [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | [`v1.1.2`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.2) | [`v1.4.0-rc.3`](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.3) |
 | [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | [`v0.2.2`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.2.2) | [`v0.4.0-rc.1`](https://github.com/ChristophKomenda/powerline2mqtt/releases/tag/v0.4.0-rc.1) |
 | [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | [`v0.4.2`](https://github.com/ChristophKomenda/windows2mqtt/releases/tag/v0.4.2) | — |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | [`v0.3.2`](https://github.com/ChristophKomenda/bitcoin-pi-node/releases/tag/v0.3.2) | — |
-| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | [`v0.2.1`](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.1) | — |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | [`v0.2.2`](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.2) | — |
 | [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | [`v0.5.2`](https://github.com/ChristophKomenda/linux-dnat-bridge/releases/tag/v0.5.2) | — |
-| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | [`v0.2.0`](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.0) | — |
+| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | [`v0.2.1`](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.1) | — |
 
 Stable upstream releases do not automatically imply
 stable Supervisor packaging, hardware compatibility
@@ -277,7 +281,7 @@ or official HACS catalog availability.
 
 The Supervisor app catalog is maintained separately
 and may use different package versions. In particular,
-Bitcoin Node Monitor's v0.2.1 upstream release retains the
+Bitcoin Node Monitor's v0.2.2 upstream integration release retains the
 experimental Supervisor package version 0.2.0-beta.1.
 
 <!-- ecosystem-releases:end -->
@@ -298,28 +302,26 @@ this Supervisor app repository.
 | [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | v1.5.3 | [Included](https://github.com/hacs/default/pull/15899) |
 | [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | v0.4.2 | [Included](https://github.com/hacs/default/pull/15900) |
 | [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | v0.3.2 | [Included](https://github.com/hacs/default/pull/15901) |
-| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | v0.2.1 | [Open PR #16389](https://github.com/hacs/default/pull/16389) |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | v0.2.2 | [Included](https://github.com/hacs/default/pull/16389) |
 | [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | v0.5.2 | [Included](https://github.com/hacs/default/pull/16172) |
-| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | v0.2.0 | [Open PR #16390](https://github.com/hacs/default/pull/16390) |
+| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | v0.2.1 | [Included](https://github.com/hacs/default/pull/16390) |
 
-Status recorded on December 28, 2026.
+Status recorded on December 29, 2026.
 
-Seven integrations are listed in the default catalog; two submissions
-remain open: Bitcoin Node Monitor and Linux Firewall Monitor.
+**All nine submitted integrations are included in the HACS default catalog.**
+No HACS submissions remain open.
 
-**December 28 milestone:** Infrastructure NOC, Infrastructure HA Monitor
-and Linux DNAT Bridge have joined the HACS default catalog. Their latest
-stable maintenance releases are listed above. Catalog inclusion does not
-imply HAOS app availability or a new live installation test.
-
-An open submission is not approval or a catalog listing.
+**December 28–29 milestone:** Infrastructure NOC, Infrastructure HA Monitor,
+Linux DNAT Bridge, Linux Firewall Monitor and Bitcoin Node Monitor joined
+the default catalog. Catalog inclusion does not imply HAOS app availability,
+a new live installation test or completed hardware validation.
 
 ### Install the right integration
 
 1. Open the individual upstream repository.
 2. Review Home Assistant version requirements.
 3. Review host service and hardware requirements.
-4. Follow the documented custom integration installation.
+4. Search HACS for the integration and follow its upstream setup guide.
 5. Restart Home Assistant when required.
 6. Configure the integration and verify expected entities.
 
@@ -335,6 +337,8 @@ are distinct milestones.
 - **Infrastructure NOC v1.1.2:** Saved discovery filters can now be cleared in the options flow. Minimal backport to stable v1.1.1; 40 regression tests and 6/6 CI jobs passed. The earlier v1.1.1 isolated Home Assistant test passed fresh setup and upgrade; no new runtime test for v1.1.2 is claimed. [Release notes](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.1.2) · [v1.1.1 runtime evidence](https://github.com/ChristophKomenda/infrastructure-noc/actions/runs/51796718852).
 - **Infrastructure HA Monitor v1.5.3:** MQTT discovery reports the installed Linux agent version instead of a hard-coded value; 462 local unit tests passed. The experimental Supervisor package remains 0.1.0-alpha.2; no new runtime validation. [Release notes](https://github.com/ChristophKomenda/infrastructure-ha-monitor/releases/tag/v1.5.3).
 - **Linux DNAT Bridge v0.5.2:** Native options-flow reload handling prevents duplicate reloads during reauthentication and reconfiguration; validation details below.
+- **Bitcoin Node Monitor v0.2.2:** Unique custom integration domain `ck_bitcoin_node_monitor` avoids a Home Assistant Core domain conflict. Existing MQTT Discovery identifiers remain unchanged; existing companion entries require [manual migration](https://github.com/ChristophKomenda/bitcoin-node-monitor/blob/main/docs/home-assistant-companion.md#upgrading-from-v021-or-earlier). [Release](https://github.com/ChristophKomenda/bitcoin-node-monitor/releases/tag/v0.2.2).
+- **Linux Firewall Monitor v0.2.1:** Clarified collector installation, MQTT and HACS setup; added an isolated sensor lifecycle test. [Release](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.1).
 
 ## Featured stable release: Linux DNAT Bridge
 
@@ -423,7 +427,7 @@ local-first security observability.
 - **Native Home Assistant experience:** Config flow,
   device entities and English/German translations.
 
-### Release-specific validation
+### Historical v0.2.0 validation
 
 | Quality milestone | Result |
 | --- | ---: |
@@ -443,10 +447,10 @@ observations in isolated Home Assistant Container
 - Home Assistant 2026.12.0 or later.
 - Separately installed Linux host collector.
 - Compatible MQTT broker.
-- HACS-compatible native integration.
+- Native integration included in the HACS default catalog.
 
-Official HACS default catalog inclusion, installation
-through HACS, integration unload/reload and collector
+The v0.2.1 maintenance release addresses installation documentation.
+Fresh HACS installation, integration unload/reload and collector
 upgrade validation remain pending.
 
 The collector is read-only by application design,
@@ -459,7 +463,7 @@ Linux Firewall Monitor is not distributed as a
 Supervisor app by this repository.
 
 [Explore Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) ·
-[Release v0.2.0](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.0) ·
+[Release v0.2.1](https://github.com/ChristophKomenda/linux-firewall-monitor/releases/tag/v0.2.1) ·
 [Installation and documentation](https://github.com/ChristophKomenda/linux-firewall-monitor#readme)
 
 ## Host-based tools
@@ -506,6 +510,8 @@ Build integrations and validate device compatibility.
 · [PyPI package](https://pypi.org/project/python-pironman/)
 
 The SDK is a Python package, not a Supervisor app.
+The Ultra/PiPower 5 alpha tags are development previews, not stable hardware
+support claims. Physical validation remains outstanding.
 
 ## Hardware and API compatibility
 
@@ -659,11 +665,11 @@ container or host-agent installation instructions.
 
 ### Are all integrations available in the default HACS catalog?
 
-No. HACS availability varies by project.
-Check the upstream installation documentation.
+Yes. All nine native integrations submitted by this ecosystem are included
+in the HACS default catalog as of December 29, 2026.
+Follow each upstream installation guide for its dependencies and requirements.
 
-A custom repository or pending catalog submission is not
-equivalent to an official default-catalog listing.
+Supervisor apps, host agents and the Python SDK have separate distribution channels.
 
 ### Can I monitor multiple Linux hosts with Home Assistant?
 
@@ -711,7 +717,7 @@ The native integration is HACS-compatible and requires
 a separately installed Linux host collector.
 
 It monitors security configuration without modifying
-firewall rules. Official HACS catalog inclusion remains pending.
+firewall rules. The integration is included in the HACS default catalog.
 
 ### Are stable integrations the same as stable apps?
 
@@ -724,8 +730,8 @@ app-specific compatibility information.
 
 ### How many integrations are in the HACS default catalog?
 
-At the December 28, 2026 snapshot, seven integrations
-are included and two submissions are open.
+At the December 29, 2026 snapshot, nine integrations
+are included and no HACS submissions remain open.
 
 See the [distribution overview](#hacs-distribution-status)
 for individual project status.
