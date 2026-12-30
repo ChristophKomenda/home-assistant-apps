@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/community-logo.svg" width="420" alt="Community Apps — Local-first home automation">
-
 # Home Assistant Community Apps
 
 **Connect. Monitor. Automate.**
@@ -12,11 +10,17 @@ network diagnostics, security observability and reliable self-hosted infrastruct
 
 **One ecosystem. Independent products. Local control.**
 
+**Home Assistant OS apps:** Add the Supervisor app repository.
+
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FChristophKomenda%2Fhome-assistant-apps)
+
+**Native integrations:** [Browse nine HACS integrations and installation links](#hacs-distribution-status). They are installed separately; adding the Supervisor repository does not install them.
+
+<img src="assets/community-logo.svg" width="280" alt="Community Apps — Local-first home automation">
+
 [![Validation](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/validate.yml)
 [![Build checks](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/build-apps.yml)
 [![Release sync](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/sync-upstream.yml/badge.svg)](https://github.com/ChristophKomenda/home-assistant-apps/actions/workflows/sync-upstream.yml)
-
-[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FChristophKomenda%2Fhome-assistant-apps)
 
 [Apps](#available-apps) ·
 [Integrations](#native-integrations-and-companions) ·
@@ -294,17 +298,17 @@ their independent upstream repositories.
 They are not automatically installed when adding
 this Supervisor app repository.
 
-| Integration | Stable release | Default catalog status |
-| --- | --- | --- |
-| [Pironman 5](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | v1.14.0 | [Included](https://github.com/hacs/default/pull/12242) |
-| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | v0.2.2 | [Included](https://github.com/hacs/default/pull/15285) |
-| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | v1.1.2 | [Included](https://github.com/hacs/default/pull/15895) |
-| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | v1.5.3 | [Included](https://github.com/hacs/default/pull/15899) |
-| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | v0.4.2 | [Included](https://github.com/hacs/default/pull/15900) |
-| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | v0.3.2 | [Included](https://github.com/hacs/default/pull/15901) |
-| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | v0.2.2 | [Included](https://github.com/hacs/default/pull/16389) |
-| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | v0.5.2 | [Included](https://github.com/hacs/default/pull/16172) |
-| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | v0.2.1 | [Included](https://github.com/hacs/default/pull/16390) |
+| Integration | Stable release | Default catalog status | Open in HACS / Marketplace |
+| --- | --- | --- | --- |
+| [Pironman 5](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | v1.14.0 | [Included](https://github.com/hacs/default/pull/12242) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=pironman5-homeassistant-container&category=integration) |
+| [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) | v0.2.2 | [Included](https://github.com/hacs/default/pull/15285) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=powerline2mqtt&category=integration) |
+| [Infrastructure NOC](https://github.com/ChristophKomenda/infrastructure-noc) | v1.1.2 | [Included](https://github.com/hacs/default/pull/15895) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-noc&category=integration) |
+| [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) | v1.5.3 | [Included](https://github.com/hacs/default/pull/15899) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-ha-monitor&category=integration) |
+| [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) | v0.4.2 | [Included](https://github.com/hacs/default/pull/15900) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=windows2mqtt&category=integration) |
+| [Bitcoin Pi Node](https://github.com/ChristophKomenda/bitcoin-pi-node) | v0.3.2 | [Included](https://github.com/hacs/default/pull/15901) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=bitcoin-pi-node&category=integration) |
+| [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) | v0.2.2 | [Included](https://github.com/hacs/default/pull/16389) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=bitcoin-node-monitor&category=integration) |
+| [Linux DNAT Bridge](https://github.com/ChristophKomenda/linux-dnat-bridge) | v0.5.2 | [Included](https://github.com/hacs/default/pull/16172) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=linux-dnat-bridge&category=integration) |
+| [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) | v0.2.1 | [Included](https://github.com/hacs/default/pull/16390) | [Open repository](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=linux-firewall-monitor&category=integration) |
 
 Status recorded on December 29, 2026.
 
